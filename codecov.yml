@@ -1,0 +1,9 @@
+<<<<<<< HEAD
+coverage:
+  status:
+    patch: off
+=======
+coverage:
+  status:
+    patch: off
+>>>>>>> da72382 (srgaerg)

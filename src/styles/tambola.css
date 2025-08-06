@@ -1,0 +1,233 @@
+/* Tambola Application Custom Styles */
+
+/* Fade in up animation for ticket reveals */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Pulse animation for current number */
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Serenity mode indicator pulse */
+@keyframes serenityPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.serenity-pulse {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #7c3aed, #a855f7);
+  animation: serenityPulse 3s ease-in-out infinite;
+}
+
+/* Custom scrollbar for history container */
+.history-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+.history-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.history-container::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 2px;
+}
+
+.history-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.5);
+}
+
+/* Ticket grid hover effects */
+.ticket-cell {
+  transition: all 0.2s ease-in-out;
+}
+
+.ticket-cell:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(124, 58, 237, 0.2);
+}
+
+.ticket-cell.marked {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  color: white;
+  transform: scale(0.95);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(124, 58, 237, 0.1);
+  border-left-color: #7c3aed;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Gradient text effects */
+.gradient-text {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button hover effects */
+.btn-primary {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #6d28d9, #9333ea);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+}
+
+/* Subtle animations for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-pulse-subtle,
+  .serenity-pulse {
+    animation: none !important;
+  }
+
+  .ticket-cell,
+  .btn-primary {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Voice subtitle styling */
+.voice-subtitles {
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Dark mode adjustments */
+.dark .ticket-cell {
+  background-color: rgba(55, 65, 81, 0.5);
+  border-color: rgba(75, 85, 99, 0.5);
+}
+
+.dark .ticket-cell:hover:not(:disabled) {
+  background-color: rgba(139, 92, 246, 0.1);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+/* High contrast mode */
+.high-contrast {
+  --serenity-primary: #000000;
+  --serenity-accent: #ffffff;
+  --serenity-background: #ffffff;
+}
+
+.high-contrast .dark {
+  --serenity-primary: #ffffff;
+  --serenity-accent: #000000;
+  --serenity-background: #000000;
+}
+
+/* Serenity mode CSS variables */
+:root {
+  --serenity-primary: #7c3aed;
+  --serenity-accent: #a855f7;
+  --serenity-background: #ffffff;
+  --serenity-animation-duration: 0.3s;
+  --serenity-contrast: 1;
+  --serenity-blur: 0px;
+}
+
+/* Apply serenity mode variables */
+.serenity-adapted {
+  filter: contrast(var(--serenity-contrast)) blur(var(--serenity-blur));
+  transition-duration: var(--serenity-animation-duration);
+}
+
+.serenity-adapted * {
+  transition-duration: var(--serenity-animation-duration);
+}
+
+/* Onboarding specific styles */
+.onboarding-step {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.onboarding-progress {
+  transition: all 0.3s ease-in-out;
+}
+
+.navigation-card {
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navigation-card:hover {
+  backdrop-filter: blur(20px);
+}
+
+/* Focus states for accessibility */
+.focus-visible:focus {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Print styles for tickets */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .ticket-grid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
